@@ -4,7 +4,7 @@
 -- log tamper-evident and DMV-credible. Mistakes are handled by an adult appending a
 -- 'void' note, never by mutating history.
 CREATE TABLE IF NOT EXISTS app_driving_log__drives (
-  id            TEXT PRIMARY KEY,
+  id            TEXT NOT NULL PRIMARY KEY,
   driver_id     TEXT NOT NULL,
   supervisor_id TEXT NOT NULL,
   date          TEXT NOT NULL,
@@ -22,7 +22,7 @@ CREATE TABLE IF NOT EXISTS app_driving_log__drives (
 -- (endpoint_only) so neither party can forge the other's signature via raw SQL.
 -- A drive is "certified" iff its certification row is 'locked'.
 CREATE TABLE IF NOT EXISTS app_driving_log__certifications (
-  id                TEXT PRIMARY KEY,   -- same id as the drive it certifies
+  id                TEXT NOT NULL PRIMARY KEY,   -- same id as the drive it certifies
   driver_id         TEXT NOT NULL,
   supervisor_id     TEXT NOT NULL,
   driver_attested   INTEGER NOT NULL DEFAULT 0,
@@ -36,7 +36,7 @@ CREATE TABLE IF NOT EXISTS app_driving_log__certifications (
 -- (kind='note') or a correction that voids a mistaken entry (kind='void'). A
 -- voided drive is excluded from certified totals but never erased.
 CREATE TABLE IF NOT EXISTS app_driving_log__notes (
-  id         TEXT PRIMARY KEY,
+  id         TEXT NOT NULL PRIMARY KEY,
   drive_id   TEXT NOT NULL,
   kind       TEXT NOT NULL DEFAULT 'note',   -- note | void
   body       TEXT NOT NULL DEFAULT '',
@@ -47,7 +47,7 @@ CREATE TABLE IF NOT EXISTS app_driving_log__notes (
 -- Per-driver state requirement goal (hours). Each teen owns their own row;
 -- adults may set it on their behalf (adults_bypass).
 CREATE TABLE IF NOT EXISTS app_driving_log__goals (
-  member_id        TEXT PRIMARY KEY,
+  member_id        TEXT NOT NULL PRIMARY KEY,
   total_minutes    INTEGER NOT NULL DEFAULT 3000,   -- 50h default
   night_minutes    INTEGER NOT NULL DEFAULT 600,    -- 10h default
   updated_at       TEXT NOT NULL
