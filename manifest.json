@@ -80,6 +80,7 @@
   "agreements": {
     "certifications": {
       "participant_columns": ["driver_id", "supervisor_id"],
+      "adult_participant_columns": ["supervisor_id"],
       "agreement_columns": { "driver_id": "driver_attested", "supervisor_id": "supervisor_signed" },
       "status_column": "status",
       "pending_value": "pending",
